@@ -1,0 +1,43 @@
+<head>
+  <meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"
+  />
+  <style>
+    body {
+      background-color: black;
+      text-align: center;
+      font-size: 40vmin;
+      color: white;
+      line-height: 90%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      text-shadow: 0 0 0.15em #1da9cc;
+    }
+  </style>
+</head>
+<div id="display"></div>
+
+<script>
+  function update() {
+    const now = new Date();
+  
+    const hours = now.getHours() % 12;
+    const minutes = now.getMinutes();
+    const seconds = now.getSeconds();
+  
+    const total = hours + minutes / 60 + seconds / 3600;
+  
+    const angle = total /12 * 360;
+    const formatted = Math.round(angle * 10) / 10;
+
+    display.textContent = formatted + "°";
+  }
+
+  update();
+  setInterval(update, 12000);
+</script>
